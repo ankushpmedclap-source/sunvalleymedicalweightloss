@@ -1,0 +1,58 @@
+@use "../styles/mixins" as *;
+
+:root {
+  --color-olive: #596142;
+  --color-forest: #303b2b;
+  --color-gold: #e8b860;
+  --color-ivory: #faf8f2;
+  --color-sage: #dce4d3;
+  --color-champagne: #f5e9d2;
+  --color-orange: #ff632f;
+  --color-orange-hover: #d94b20;
+  --color-orange-soft: #fff0e7;
+  --color-orange-muted: #ffb394;
+  --color-orange-dark: #b83d17;
+  --color-muted: #858d69;
+  --color-ink: #292e27;
+  --font-heading: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-body: var(--font-manrope), "Manrope", sans-serif;
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow",
+    sans-serif;
+  --header-height: 0px;
+  --radius-pill: 999px;
+  --h2-size: clamp(2.7rem, 4.8vw, 4.35rem);
+  --h2-line-height: 1.08;
+  --h2-letter-spacing: -0.025em;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+html {
+  background: var(--color-ivory);
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.btn-primary {
+  @include primary-button;
+}
+
+.btn-gold {
+  @include gold-button;
+}

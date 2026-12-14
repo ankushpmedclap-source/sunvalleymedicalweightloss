@@ -1,0 +1,491 @@
+.animationRoot {
+  display: contents;
+}
+
+.section {
+  position: relative;
+  background: var(--color-ivory);
+  color: var(--color-forest);
+  padding: clamp(3.25rem, 6vh, 5rem) 0 clamp(2.5rem, 5vh, 4rem);
+  overflow: clip;
+}
+
+.texture,
+.lightChampagne,
+.lightSage,
+.edgeLeft,
+.edgeRight,
+.centerMark {
+  position: absolute;
+  pointer-events: none;
+}
+
+.texture {
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 70%, color-mix(in srgb, var(--color-champagne) 55%, transparent), transparent 28%),
+    radial-gradient(circle at 82% 68%, color-mix(in srgb, var(--color-sage) 50%, transparent), transparent 26%);
+}
+
+.lightChampagne,
+.lightSage {
+  top: 42%;
+  width: min(34rem, 46vw);
+  height: min(34rem, 46vw);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.lightChampagne {
+  left: 32%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-orange-muted) 34%, transparent), transparent 68%);
+}
+
+.lightSage {
+  left: 68%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-sage) 80%, transparent), transparent 70%);
+}
+
+.edgeLeft,
+.edgeRight {
+  display: none;
+}
+
+.edgeLeft {
+  left: 0;
+}
+
+.edgeRight {
+  right: 0;
+}
+
+.centerMark {
+  left: 50%;
+  top: 62%;
+  width: 1px;
+  height: 1px;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.intro {
+  width: min(46rem, calc(100% - 3rem));
+  margin: 0 auto;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-olive);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  color: var(--color-forest);
+  font-family: var(--font-heading);
+  font-size: var(--h2-size);
+  font-weight: 500;
+  letter-spacing: var(--h2-letter-spacing);
+  line-height: var(--h2-line-height);
+}
+
+.headingLine,
+.accentLine {
+  display: block;
+}
+
+.accentLine {
+  position: relative;
+  color: var(--color-orange-dark);
+  font-size: 1em;
+}
+
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  margin-right: 0.26em;
+  padding-bottom: 0.12em;
+  vertical-align: bottom;
+}
+
+.word,
+.accentWord {
+  display: inline-block;
+}
+
+.accentWord {
+  color: var(--color-orange-dark);
+  font-style: italic;
+  font-size: 1em;
+}
+
+.underline {
+  display: block;
+  width: min(100%, 11rem);
+  height: 0.8rem;
+  margin: -0.15rem auto 0;
+  overflow: visible;
+  color: var(--color-orange);
+  transform-origin: left center;
+}
+
+.description {
+  max-width: 36rem;
+  margin: 1rem auto 0;
+  color: color-mix(in srgb, var(--color-muted) 55%, var(--color-forest));
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.composition {
+  position: relative;
+  width: min(72rem, calc(100% - 3rem));
+  margin: clamp(1.75rem, 4vh, 2.75rem) auto 0;
+}
+
+.cards,
+.vialLayer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.cards {
+  width: 100%;
+}
+
+.vialLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.vialSlot {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(10.5rem, 0.85fr);
+  min-height: 0;
+  border-radius: 36px;
+  background: transparent;
+
+}
+
+.cardBg {
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 72%, transparent);
+  border-radius: inherit;
+  box-shadow: none;
+  transform-origin: center center;
+
+  &[data-tone="champagne"] {
+    background: linear-gradient(165deg, var(--color-orange-soft) 0%, var(--color-champagne) 58%);
+  }
+
+  &[data-tone="sage"] {
+    background: var(--color-sage);
+  }
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 1.5rem 1.15rem 1.5rem 1.75rem;
+}
+
+.badge {
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-ivory) 72%, transparent);
+  color: var(--color-olive);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0.85rem 0 0;
+  color: var(--color-forest);
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 2vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.body {
+  margin: 0.75rem 0 0;
+  color: color-mix(in srgb, var(--color-muted) 42%, var(--color-forest));
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.cta {
+  margin-top: 1.35rem;
+
+  svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    svg {
+      transition: transform 180ms ease;
+    }
+
+    &:hover svg {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.product {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+}
+
+.land {
+  position: absolute;
+  left: 50%;
+  bottom: calc(11% + 1.15rem);
+  width: 1px;
+  height: 1px;
+}
+
+.shadow,
+.vial {
+  pointer-events: none;
+}
+
+.vialParallax {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.vialImage {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.vial {
+  position: absolute;
+  z-index: 2;
+  left: 68%;
+  bottom: 14%;
+  width: auto;
+  height: 58%;
+  max-height: 16.5rem;
+  aspect-ratio: 621 / 1332;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.vialArt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1 / 2.05;
+}
+
+.cap {
+  width: 46%;
+  height: 13%;
+  border-radius: 7px 7px 3px 3px;
+  background: color-mix(in srgb, var(--color-gold) 72%, var(--color-orange));
+}
+
+.vialArt[data-cap="olive"] .cap {
+  background: var(--color-olive);
+}
+
+.glass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 72%;
+  height: 78%;
+  margin-top: -3px;
+  padding: 0.75rem 0.4rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 80%, var(--color-forest));
+  border-radius: 14px 14px 20px 20px;
+  background: color-mix(in srgb, var(--color-ivory) 78%, transparent);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+}
+
+.logo {
+  width: 78%;
+  height: auto;
+}
+
+.preview {
+  color: var(--color-olive);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.shadow {
+  position: absolute;
+  z-index: 0;
+  left: 22%;
+  right: 22%;
+  bottom: -1%;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: rgb(41 46 39 / 55%);
+  filter: blur(5px);
+  transform-origin: center center;
+}
+
+.disclaimer {
+  width: min(40rem, calc(100% - 3rem));
+  margin: 1.35rem auto 0;
+  color: color-mix(in srgb, var(--color-muted) 40%, var(--color-forest));
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .section {
+    display: flex;
+    height: 100svh;
+    max-height: 100svh;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: clamp(3.25rem, 6vh, 4.5rem) 0 clamp(1rem, 2vh, 1.5rem);
+  }
+
+  .inner {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .description {
+    margin-top: 0.55rem;
+  }
+
+  .disclaimer {
+    margin-top: 0.65rem;
+  }
+
+  .composition {
+    min-height: 0;
+    flex: 1;
+    margin-top: clamp(0.75rem, 2vh, 1.25rem);
+  }
+
+  .cards,
+  .vialLayer,
+  .card {
+    height: 100%;
+  }
+
+  .card {
+    min-height: 0;
+  }
+
+  .vial {
+    height: clamp(11rem, 32vh, 16.5rem);
+    max-height: 78%;
+    bottom: clamp(0.85rem, 2vh, 1.35rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    height: auto;
+    max-height: none;
+    padding: 2.75rem 0 2.25rem;
+  }
+
+  .composition {
+    width: min(32rem, calc(100% - 2.5rem));
+  }
+
+  .cards,
+  .vialLayer {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .product {
+    order: -1;
+    min-height: 17.5rem;
+  }
+
+  .vial {
+    top: 1.35rem;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    width: 7.25rem;
+    height: auto;
+    max-height: none;
+    margin-left: -3.625rem;
+  }
+
+  .vialArt {
+    width: 100%;
+    height: auto;
+  }
+
+  .copy {
+    padding: 0 1.35rem 1.6rem;
+  }
+
+  .title {
+    font-size: 1.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

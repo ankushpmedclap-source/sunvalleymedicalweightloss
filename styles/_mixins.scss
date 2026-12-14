@@ -1,0 +1,82 @@
+@mixin focus-ring {
+  outline: 2px solid var(--color-orange-dark);
+  outline-offset: 4px;
+}
+
+@mixin primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-orange-dark);
+  color: #fff;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-orange-dark) 32%, transparent);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.011em;
+  padding: 1.05rem 1.55rem 1.05rem 1.7rem;
+  min-height: 3.25rem;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 180ms ease,
+      box-shadow 180ms ease;
+
+    svg {
+      transition: transform 180ms ease;
+    }
+  }
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-orange-dark) 76%, #000);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--color-orange-dark) 40%, transparent);
+
+    svg {
+      transform: translateX(3px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-ivory);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px var(--color-orange-dark);
+  }
+
+  @media (max-width: 380px) {
+    font-size: 0.9375rem;
+    padding-inline: 1.2rem;
+  }
+}
+
+@mixin gold-button {
+  @include primary-button;
+  background: var(--color-gold);
+  color: var(--color-forest);
+  box-shadow: none;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-gold) 82%, #fff);
+    color: var(--color-forest);
+    box-shadow: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 4px;
+    box-shadow: none;
+  }
+}
