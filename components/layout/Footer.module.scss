@@ -1,0 +1,340 @@
+@use "../../styles/mixins" as *;
+
+.footer {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(41.5rem, 52vw, 48.5rem);
+  overflow: clip;
+  background: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+.sunriseCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Localized readability scrim behind upper nav & left headline — full-height box prevents horizontal cutoff */
+.upperScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      52% 42% at 22% 24%,
+      color-mix(in srgb, var(--color-forest) 84%, transparent) 0%,
+      color-mix(in srgb, var(--color-forest) 46%, transparent) 56%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-forest) 86%, transparent) 0%,
+      color-mix(in srgb, var(--color-forest) 42%, transparent) 22%,
+      transparent 44%,
+      transparent 72%,
+      color-mix(in srgb, var(--color-forest) 64%, transparent) 88%,
+      color-mix(in srgb, var(--color-forest) 88%, transparent) 100%
+    );
+}
+
+.contentShell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(74rem, calc(100% - 3rem));
+  margin-inline: auto;
+  padding: clamp(3rem, 5vw, 4.25rem) 0 clamp(1.75rem, 3vw, 2.35rem);
+}
+
+.upperGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  align-items: start;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.brandCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.logoLink {
+  display: inline-block;
+  width: fit-content;
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: 0.35rem;
+  }
+}
+
+.logo {
+  display: block;
+  width: clamp(9.75rem, 13.5vw, 11.75rem);
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(97%) sepia(7%) saturate(380%)
+    hue-rotate(334deg) brightness(102%) contrast(96%);
+}
+
+.headline {
+  margin: clamp(1.35rem, 2.4vw, 1.85rem) 0 0;
+  color: var(--color-ivory);
+  font-family: var(--font-heading);
+  font-size: var(--h2-size);
+  font-weight: 500;
+  letter-spacing: var(--h2-letter-spacing);
+  line-height: var(--h2-line-height);
+}
+
+.lineMask {
+  display: block;
+  overflow: visible;
+  padding-bottom: 0.14em;
+}
+
+.headlineLine {
+  display: block;
+  white-space: nowrap;
+}
+
+.headlineAccent {
+  color: var(--color-orange);
+  font-style: italic;
+}
+
+.navColumns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 0.45rem;
+}
+
+.navCol {
+  min-width: 0;
+}
+
+.navHeading {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0 0 1.05rem;
+  color: var(--color-champagne);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.navHeadingRule {
+  display: block;
+  width: 1.75rem;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-orange);
+}
+
+.navList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.15rem;
+  color: var(--color-ivory);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+  transition:
+    color 250ms ease,
+    transform 250ms ease;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--color-orange);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 250ms ease;
+  }
+
+  &:hover {
+    color: var(--color-orange);
+    transform: translateX(3px);
+
+    &::after {
+      transform: scaleX(1);
+    }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: 0.2rem;
+  }
+}
+
+.bottomArea {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(9rem, 15vw, 13rem);
+}
+
+.legalDivider {
+  width: 100%;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-ivory) 20%, transparent);
+}
+
+.legalRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-top: 1.05rem;
+}
+
+.legalNotes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 54rem;
+}
+
+.legalSummary,
+.disclaimer,
+.copyright {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-sage) 90%, #fff);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.legalSummary {
+  color: color-mix(in srgb, var(--color-ivory) 88%, var(--color-sage));
+}
+
+.legalEmphasis {
+  color: var(--color-ivory);
+  font-weight: 600;
+}
+
+.disclaimer {
+  font-size: 0.71875rem;
+  color: color-mix(in srgb, var(--color-sage) 86%, #fff);
+}
+
+.copyright {
+  color: color-mix(in srgb, var(--color-champagne) 88%, #fff);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Responsive breakpoints
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .upperGrid {
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .footer {
+    min-height: 41rem;
+  }
+
+  .upperGrid {
+    grid-template-columns: 1fr;
+    gap: 2.15rem;
+  }
+
+  .navColumns {
+    max-width: 42rem;
+    padding-top: 0;
+  }
+
+  .bottomArea {
+    margin-top: 10.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    min-height: 0;
+  }
+
+  .upperScrim {
+    background: linear-gradient(
+      180deg,
+      var(--color-forest) 0%,
+      color-mix(in srgb, var(--color-forest) 86%, transparent) 38%,
+      transparent 54%,
+      transparent 66%,
+      color-mix(in srgb, var(--color-forest) 72%, transparent) 84%,
+      color-mix(in srgb, var(--color-forest) 92%, transparent) 100%
+    );
+  }
+
+  .contentShell {
+    width: calc(100% - 2rem);
+    padding: 2.75rem 0 1.6rem;
+  }
+
+  .headlineLine {
+    white-space: normal;
+  }
+
+  .navColumns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+
+  .bottomArea {
+    margin-top: 11.5rem;
+  }
+
+  .legalRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .navLink::after {
+    transition: none;
+  }
+}

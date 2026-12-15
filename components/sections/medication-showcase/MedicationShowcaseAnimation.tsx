@@ -4,11 +4,10 @@ import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { ensureGsap } from "@/components/motion/reveal";
 import styles from "./MedicationShowcase.module.scss";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
-}
+ensureGsap();
 
 function shiftBetween(el: HTMLElement, target: HTMLElement) {
   const offset = (node: HTMLElement) => {
@@ -55,7 +54,6 @@ export function MedicationShowcaseAnimation({ children }: { children: ReactNode 
         if (!section || !center || vials.length < 2 || lands.length < 2) return;
 
         gsap.set(nodes("[data-med-light], [data-med-edge]"), { autoAlpha: 0 });
-        gsap.set("[data-med-underline]", { transformOrigin: "left center" });
 
         vials.forEach((vial, index) => {
           const spread = index === 0 ? -36 : 36;
@@ -100,11 +98,10 @@ export function MedicationShowcaseAnimation({ children }: { children: ReactNode 
         });
 
         tl.to(
-            nodes("[data-med-word]"),
-            { yPercent: 0, stagger: 1.1, duration: 8, ease: "power3.out" },
-            2,
-          )
-          .to("[data-med-underline]", { scaleX: 1, duration: 8, ease: "power2.out" }, 10)
+          nodes("[data-med-word]"),
+          { yPercent: 0, stagger: 1.1, duration: 8, ease: "power3.out" },
+          2,
+        )
           .to("[data-med-intro]", { autoAlpha: 1, y: 0, duration: 8, ease: "power3.out" }, 12)
           .to("[data-med-edge]", { autoAlpha: 1, duration: 12, ease: "power2.out" }, 4)
           .to("[data-med-light]", { autoAlpha: 1, duration: 14, ease: "power1.out" }, 16)

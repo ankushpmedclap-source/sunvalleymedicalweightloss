@@ -2,13 +2,11 @@
 
 import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { bindSectionRefresh, ensureGsap } from "@/components/motion/reveal";
 import styles from "./Hero.module.scss";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
-}
+ensureGsap();
 
 export function HeroAnimation({ children }: { children: ReactNode }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -154,14 +152,7 @@ export function HeroAnimation({ children }: { children: ReactNode }) {
         },
       );
 
-      const refresh = () => ScrollTrigger.refresh();
-      void document.fonts?.ready.then(refresh);
-      const images = root.querySelectorAll("img");
-      images.forEach((img) => {
-        if (!img.complete) {
-          img.addEventListener("load", refresh, { once: true });
-        }
-      });
+      bindSectionRefresh(root);
     },
     { scope: rootRef },
   );

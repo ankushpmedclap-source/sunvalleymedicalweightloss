@@ -5,7 +5,7 @@ import {
   ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
-import { TrustStripAnimation } from "./TrustStripAnimation";
+import { SectionMotion } from "@/components/motion/SectionMotion";
 import styles from "./TrustStrip.module.scss";
 
 type TrustItem = {
@@ -40,7 +40,7 @@ const trustItems: TrustItem[] = [
 
 export function TrustStrip() {
   return (
-    <TrustStripAnimation>
+    <SectionMotion section="trust">
       <section
         id="trust"
         className={styles.section}
@@ -74,6 +74,6 @@ export function TrustStrip() {
           </ul>
         </div>
       </section>
-    </TrustStripAnimation>
+    </SectionMotion>
   );
 }

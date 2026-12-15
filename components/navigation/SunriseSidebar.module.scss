@@ -1,0 +1,463 @@
+@use "../../styles/mixins" as *;
+
+/* Floating top-right menu trigger aligned cleanly with Hero logo top/left */
+.trigger {
+  position: fixed;
+  top: clamp(1rem, 2.2vh, 1.6rem);
+  right: clamp(1.25rem, 2.8vw, 3.75rem);
+  z-index: 80;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 24%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-forest) 92%, transparent);
+  color: var(--color-ivory);
+  box-shadow: 0 10px 28px rgba(20, 28, 18, 0.22);
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    transform 240ms ease,
+    opacity 200ms ease;
+
+  &:hover {
+    background: var(--color-forest);
+    border-color: color-mix(in srgb, var(--color-orange) 70%, var(--color-ivory));
+    color: var(--color-orange);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.triggerHidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portalRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  visibility: hidden;
+  opacity: 0;
+  background: color-mix(in srgb, var(--color-forest) 58%, rgba(16, 22, 15, 0.72));
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 91;
+  width: clamp(27.5rem, 34vw, 31.5rem);
+  height: calc(100dvh - 32px);
+  overflow: hidden;
+  visibility: hidden;
+  border-radius: 24px;
+  background: var(--color-forest);
+  color: var(--color-ivory);
+  box-shadow:
+    0 28px 72px rgba(12, 18, 12, 0.48),
+    0 0 0 1px color-mix(in srgb, var(--color-ivory) 10%, transparent);
+  pointer-events: auto;
+  transform-origin: right center;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.topScrim {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  height: 62%;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--color-forest) 0%,
+    var(--color-forest) 64%,
+    color-mix(in srgb, var(--color-forest) 58%, transparent) 86%,
+    transparent 100%
+  );
+}
+
+.bottomScrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 1;
+  height: 36%;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(16, 22, 15, 0.88) 0%,
+    rgba(22, 30, 20, 0.56) 52%,
+    transparent 100%
+  );
+}
+
+.scrollBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.5rem 1.85rem 1.65rem;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-ivory) 22%, transparent) transparent;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logoLink {
+  display: inline-block;
+  width: fit-content;
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: 0.35rem;
+  }
+}
+
+.logo {
+  display: block;
+  width: 8.75rem;
+  height: auto;
+  filter: brightness(0) saturate(100%) invert(97%) sepia(7%) saturate(380%)
+    hue-rotate(334deg) brightness(102%) contrast(96%);
+}
+
+.closeButton {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--color-ivory) 22%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-ivory) 10%, transparent);
+  color: var(--color-ivory);
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    border-color 240ms ease,
+    color 240ms ease,
+    transform 240ms ease;
+
+  &:hover {
+    background: color-mix(in srgb, var(--color-ivory) 18%, transparent);
+    border-color: color-mix(in srgb, var(--color-orange) 72%, var(--color-ivory));
+    color: var(--color-orange);
+    transform: rotate(90deg);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.eyebrow {
+  margin: 1.35rem 0 0.65rem;
+  color: color-mix(in srgb, var(--color-gold) 84%, var(--color-sage));
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.nav {
+  flex: 1 0 auto;
+}
+
+.navList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--color-ivory) 12%, transparent);
+}
+
+.navRow {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ivory) 12%, transparent);
+}
+
+.navLink {
+  display: block;
+  padding: 0.72rem 0;
+  color: var(--color-ivory);
+  text-decoration: none;
+
+  &:focus-visible {
+    @include focus-ring;
+    border-radius: 0.25rem;
+  }
+}
+
+.navMask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.08em;
+}
+
+.navInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navMeta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.95rem;
+  min-width: 0;
+}
+
+.navNumber {
+  flex: none;
+  width: 1.35rem;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transition: color 280ms ease;
+}
+
+.navLabelWrap {
+  position: relative;
+  display: inline-block;
+  min-width: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: var(--color-orange);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.navLabel {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 2.05vw, 1.95rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  transition:
+    color 280ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navArrow {
+  flex: none;
+  color: color-mix(in srgb, var(--color-ivory) 62%, transparent);
+  transition:
+    color 280ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navLink:hover {
+  .navNumber {
+    color: var(--color-gold);
+  }
+
+  .navLabel {
+    color: var(--color-orange);
+    transform: translateX(6px);
+  }
+
+  .navLabelWrap::after {
+    transform: scaleX(1);
+  }
+
+  .navArrow {
+    color: var(--color-orange);
+    transform: translate(3px, -3px);
+  }
+}
+
+.navLinkActive {
+  .navNumber {
+    color: var(--color-orange);
+  }
+
+  .navLabel {
+    color: var(--color-orange);
+  }
+
+  .navArrow {
+    color: var(--color-orange);
+  }
+}
+
+.lowerZone {
+  margin-top: auto;
+  padding-top: 2.25rem;
+}
+
+.landscapeHeadline {
+  max-width: 66%;
+  margin: 0 0 1.15rem;
+  color: var(--color-ivory);
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 2.35vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+
+  span {
+    display: block;
+  }
+}
+
+.landscapeHeadlineAccent {
+  color: var(--color-orange);
+  font-style: italic;
+}
+
+.ctaWrap {
+  width: 100%;
+}
+
+.cta {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .panel {
+    width: min(29rem, calc(100vw - 32px));
+  }
+
+  .scrollBody {
+    padding: 1.35rem 1.5rem 1.45rem;
+  }
+
+  .navLink {
+    padding: 0.62rem 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .trigger {
+    width: 44px;
+    height: 44px;
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .panel {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+
+  .scrollBody {
+    padding:
+      max(1.15rem, env(safe-area-inset-top))
+      1.25rem
+      max(1.35rem, env(safe-area-inset-bottom));
+  }
+
+  .logo {
+    width: 8rem;
+  }
+
+  .eyebrow {
+    margin: 1.1rem 0 0.55rem;
+  }
+
+  .navLabel {
+    font-size: clamp(1.5rem, 6.2vw, 1.85rem);
+  }
+
+  .lowerZone {
+    padding-top: 1.75rem;
+  }
+
+  .landscapeHeadline {
+    max-width: 72%;
+    font-size: clamp(1.65rem, 6.8vw, 2rem);
+  }
+}
+
+@media (max-height: 700px) and (min-width: 768px) {
+  .scrollBody {
+    padding: 1.15rem 1.65rem 1.25rem;
+  }
+
+  .eyebrow {
+    margin: 0.9rem 0 0.45rem;
+  }
+
+  .navLink {
+    padding: 0.48rem 0;
+  }
+
+  .navLabel {
+    font-size: 1.45rem;
+  }
+
+  .lowerZone {
+    padding-top: 1.25rem;
+  }
+
+  .landscapeHeadline {
+    margin-bottom: 0.85rem;
+    font-size: 1.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger,
+  .closeButton,
+  .navNumber,
+  .navLabel,
+  .navLabelWrap::after,
+  .navArrow {
+    transition: none;
+  }
+}

@@ -1,13 +1,24 @@
 import Image from "next/image";
-import { ArrowRight, Package, Stethoscope, Users } from "lucide-react";
+import {
+  ArrowRight,
+  CircleDollarSign,
+  HeartHandshake,
+  Pill,
+  Stethoscope,
+  Users,
+  Video,
+} from "lucide-react";
 import { qualificationCta } from "@/config/cta";
 import { lifestyleStory, type LifestyleBenefit } from "./lifestyleStory.data";
-import { LifestyleStoryAnimation } from "./LifestyleStoryAnimation";
+import { SectionMotion } from "@/components/motion/SectionMotion";
 import styles from "./LifestyleStory.module.scss";
 
 const benefitIcons = {
-  health: Stethoscope,
-  simpler: Package,
+  health: HeartHandshake,
+  providers: Stethoscope,
+  consultations: Video,
+  treatments: Pill,
+  pricing: CircleDollarSign,
   support: Users,
 } satisfies Record<LifestyleBenefit["id"], typeof Stethoscope>;
 
@@ -37,10 +48,10 @@ function QualifyButton() {
 }
 
 export function LifestyleStory() {
-  const { id, heading, headingAccent, description, portrait, benefits } = lifestyleStory;
+  const { id, eyebrow, heading, headingAccent, description, portrait, benefits } = lifestyleStory;
 
   return (
-    <LifestyleStoryAnimation>
+    <SectionMotion section="lifestyle">
       <section
         id={id}
         className={styles.section}
@@ -49,6 +60,10 @@ export function LifestyleStory() {
       >
         <div className={styles.layout}>
           <div className={styles.copy}>
+            <p className={styles.eyebrowRow}>
+              <span className={styles.eyebrowRule} aria-hidden="true" />
+              <span className={styles.eyebrow}>{eyebrow}</span>
+            </p>
             <h2 id="lifestyle-heading" className={styles.heading}>
               <span className={styles.lineMask}>
                 <span className={styles.line} data-story-line>
@@ -60,22 +75,20 @@ export function LifestyleStory() {
                   {headingAccent}
                 </span>
               </span>
-              <span className={styles.underline} data-story-underline aria-hidden="true" />
             </h2>
             <p className={styles.description}>{description}</p>
             <ul className={styles.benefits}>
-              {benefits.map((benefit, index) => {
+              {benefits.map((benefit) => {
                 const Icon = benefitIcons[benefit.id];
 
                 return (
                   <li key={benefit.id} className={styles.benefit} data-story-benefit>
-                    {index > 0 ? (
-                      <span className={styles.separator} data-story-separator aria-hidden="true" />
-                    ) : null}
-                    <span className={styles.icon} aria-hidden="true">
-                      <Icon strokeWidth={1.75} />
-                    </span>
-                    <h3 className={styles.benefitTitle}>{benefit.title}</h3>
+                    <div className={styles.benefitHeader}>
+                      <span className={styles.icon} aria-hidden="true">
+                        <Icon strokeWidth={1.75} />
+                      </span>
+                      <h3 className={styles.benefitTitle}>{benefit.title}</h3>
+                    </div>
                     <p className={styles.benefitBody}>{benefit.description}</p>
                   </li>
                 );
@@ -97,6 +110,6 @@ export function LifestyleStory() {
           </div>
         </div>
       </section>
-    </LifestyleStoryAnimation>
+    </SectionMotion>
   );
 }

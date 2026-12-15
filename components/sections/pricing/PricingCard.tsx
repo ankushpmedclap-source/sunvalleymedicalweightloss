@@ -31,7 +31,7 @@ export function PricingCard({
   const Icon = planIcons[plan.id];
   const featured = plan.id === "momentum";
   const { label, href } = plan.cta;
-  const className = featured ? `${styles.cta} btn-primary` : `${styles.cta} ${styles.ctaOutline}`;
+  const className = `${styles.cta} btn-primary`;
   const content = (
     <>
       {label}

@@ -95,6 +95,105 @@
   background: var(--color-orange);
 }
 
+.socialProof {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 100%;
+  margin-bottom: 1.1rem;
+
+  @media (max-width: 899px) {
+    gap: 0.6rem;
+    margin-bottom: 0.9rem;
+  }
+}
+
+.avatarStack {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.avatar {
+  position: relative;
+  width: 2.35rem;
+  height: 2.35rem;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid var(--color-ivory);
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 35%, #eef2e7 0%, var(--color-sage) 100%);
+  box-shadow:
+    0 0 0 1px rgba(48, 59, 43, 0.14),
+    0 4px 10px rgba(48, 59, 43, 0.08);
+
+  &+& {
+    margin-left: -0.65rem;
+  }
+
+  @media (max-width: 899px) {
+    width: 2.1rem;
+    height: 2.1rem;
+
+    &+& {
+      margin-left: -0.55rem;
+    }
+  }
+}
+
+.avatarImage {
+  object-fit: cover;
+}
+
+.ratingBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.ratingTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  color: var(--color-orange);
+  line-height: 1;
+}
+
+.ratingLabel {
+  color: var(--color-forest);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+
+  @media (max-width: 899px) {
+    font-size: 0.875rem;
+  }
+}
+
+.trustedText {
+  margin: 0;
+  color: rgba(48, 59, 43, 0.8);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.25;
+
+  @media (max-width: 899px) {
+    font-size: 0.78rem;
+  }
+}
+
 .heading {
   display: flex;
   flex-direction: column;
@@ -215,50 +314,78 @@
   grid-area: trust;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   align-self: center;
   justify-self: start;
-  width: min(100%, 19.5rem);
+  gap: 0.85rem;
+  width: min(100%, 20.5rem);
   min-width: 0;
   margin: 0;
-  padding: 0 1.25rem 0 0.25rem;
+  padding: 0 clamp(1.25rem, 2.5vw, 3rem) 0 0.25rem;
   list-style: none;
 }
 
 .trustItem {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  gap: 1.05rem;
+  display: inline-flex;
   align-items: center;
-  padding: 1.15rem 0;
+  gap: 0.7rem;
+  max-width: 100%;
+  padding: 0.72rem 1.25rem 0.72rem 0.95rem;
+  border: 1px solid rgba(48, 59, 43, 0.14);
+  border-radius: 1.05rem;
+  background: rgba(250, 248, 242, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 10px 26px rgba(48, 59, 43, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
 
-  & + & {
-    border-top: 1px solid color-mix(in srgb, var(--color-forest) 22%, transparent);
+  &:hover {
+    border-color: rgba(255, 99, 47, 0.35);
+    box-shadow:
+      0 14px 32px rgba(48, 59, 43, 0.13),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  &[data-tone="warm"] {
+    background: rgba(246, 236, 226, 0.86);
+  }
+
+  &[data-tone="ivory"] {
+    background: rgba(250, 248, 242, 0.92);
+  }
+
+  &[data-tone="sage"] {
+    background: rgba(220, 228, 211, 0.84);
   }
 }
 
 .iconBadge {
-  display: grid;
-  width: 64px;
-  height: 64px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--color-sage);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   color: var(--color-forest);
 
   svg {
-    width: 26px;
-    height: 26px;
+    width: 20px;
+    height: 20px;
   }
 }
 
 .trustText {
   margin: 0;
-  color: var(--color-ink);
+  color: var(--color-forest);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  line-height: 1.3;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .srOnly {
@@ -291,16 +418,12 @@
   width: 100%;
   height: auto;
   filter: blur(5px);
-  -webkit-mask-image: radial-gradient(
-    ellipse 80% 72% at 50% 52%,
-    #000 22%,
-    transparent 72%
-  );
-  mask-image: radial-gradient(
-    ellipse 80% 72% at 50% 52%,
-    #000 22%,
-    transparent 72%
-  );
+  -webkit-mask-image: radial-gradient(ellipse 80% 72% at 50% 52%,
+      #000 22%,
+      transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 72% at 50% 52%,
+      #000 22%,
+      transparent 72%);
 }
 
 .leafTop {
@@ -351,24 +474,23 @@
   }
 
   .trust {
+    grid-area: trust;
+    grid-column: 1 / -1;
+    grid-row: 2;
     flex-direction: row;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     justify-self: stretch;
+    gap: 0.75rem;
     width: auto;
     max-width: none;
-    padding: 1.35rem clamp(1.5rem, 4vw, 3rem) 2.4rem;
+    padding: 1.25rem clamp(1.25rem, 4vw, 3rem) 2.4rem;
   }
 
   .trustItem {
-    flex: 1 1 0;
-    min-width: 0;
-    padding: 0.35rem 1.25rem;
-
-    & + & {
-      border-top: 0;
-      border-left: 1px solid color-mix(in srgb, var(--color-forest) 22%, transparent);
-    }
+    flex: 0 1 auto;
+    padding: 0.65rem 1.05rem 0.65rem 0.85rem;
   }
 }
 
@@ -417,22 +539,33 @@
   }
 
   .trust {
-    flex-direction: column;
-    align-items: stretch;
-    justify-self: start;
-    width: min(100% - 2.5rem, 22rem);
-    margin-inline: 1.25rem 0;
-    padding: 0.35rem 0 2.75rem;
+    grid-area: trust;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.6rem;
+    width: 100%;
+    margin-inline: 0;
+    padding: 0.75rem 1.25rem 2.5rem;
   }
 
   .trustItem {
-    flex: none;
-    padding: 1.05rem 0;
+    flex: 0 1 auto;
+    gap: 0.5rem;
+    padding: 0.58rem 0.9rem 0.58rem 0.75rem;
+    border-radius: 0.9rem;
+  }
 
-    & + & {
-      border-top: 1px solid color-mix(in srgb, var(--color-forest) 22%, transparent);
-      border-left: 0;
-    }
+  .iconBadge svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .trustText {
+    font-size: 0.875rem;
   }
 
   .leafTop {
@@ -458,7 +591,14 @@
   }
 
   .trust {
-    width: min(100% - 2rem, 22rem);
-    margin-inline: 1rem 0;
+    padding-inline: 1rem;
+  }
+
+  .trustItem {
+    padding: 0.52rem 0.8rem 0.52rem 0.68rem;
+  }
+
+  .trustText {
+    font-size: 0.8125rem;
   }
 }

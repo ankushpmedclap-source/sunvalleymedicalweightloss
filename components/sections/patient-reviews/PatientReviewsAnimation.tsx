@@ -4,11 +4,15 @@ import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import {
+  createRevealTimeline,
+  ensureGsap,
+  revealLines,
+  revealScaleRule,
+} from "@/components/motion/reveal";
 import styles from "./PatientReviews.module.scss";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
-}
+ensureGsap();
 
 export function PatientReviewsAnimation({
   expanded,
@@ -37,129 +41,46 @@ export function PatientReviewsAnimation({
         const reviews = root.querySelectorAll("[data-review]");
         const rules = root.querySelectorAll("[data-review-rule]");
         const quotes = root.querySelectorAll("[data-review-quote]");
-        const underline = root.querySelector<SVGPathElement>("[data-reviews-underline] path");
+        const tl = createRevealTimeline(section, "top 78%");
 
-        const reveal = {
-          trigger: section,
-          start: "top 78%",
-          once: true as const,
-        };
-
-        if (underline) {
-          const length = underline.getTotalLength();
-          gsap.set(underline, { strokeDasharray: length, strokeDashoffset: length });
-          gsap.to(underline, {
-            strokeDashoffset: 0,
-            duration: 0.95,
-            delay: 0.28,
-            ease: "power2.out",
-            scrollTrigger: reveal,
-          });
-        }
-
-        gsap.fromTo(
-          lines,
-          { yPercent: 110 },
-          {
-            yPercent: 0,
-            duration: 0.8,
-            stagger: 0.12,
-            ease: "power2.out",
-            immediateRender: false,
-            clearProps: "transform",
-            scrollTrigger: reveal,
-          },
-        );
+        revealLines(tl, lines, 0, { yPercent: 132, duration: 0.8, stagger: 0.12, ease: "power2.out" });
 
         if (copy) {
-          gsap.fromTo(
+          tl.fromTo(
             copy,
             { y: 14 },
-            {
-              y: 0,
-              duration: 0.7,
-              delay: 0.16,
-              ease: "power2.out",
-              immediateRender: false,
-              clearProps: "transform",
-              scrollTrigger: reveal,
-            },
+            { y: 0, duration: 0.7, ease: "power2.out", clearProps: "transform" },
+            0.16,
           );
         }
 
         if (google) {
-          gsap.fromTo(
-            google,
-            { autoAlpha: 0 },
-            {
-              autoAlpha: 1,
-              duration: 0.6,
-              delay: 0.22,
-              ease: "power2.out",
-              immediateRender: false,
-              scrollTrigger: reveal,
-            },
-          );
+          tl.fromTo(google, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "power2.out" }, 0.22);
         }
 
         if (mark) {
-          gsap.fromTo(
-            mark,
-            { autoAlpha: 0 },
-            {
-              autoAlpha: 1,
-              duration: 0.9,
-              delay: 0.1,
-              ease: "power2.out",
-              immediateRender: false,
-              scrollTrigger: reveal,
-            },
-          );
+          tl.fromTo(mark, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.9, ease: "power2.out" }, 0.1);
         }
 
         if (reviews.length) {
-          gsap.fromTo(
+          tl.fromTo(
             reviews,
             { y: 18 },
-            {
-              y: 0,
-              duration: 0.7,
-              stagger: 0.06,
-              ease: "power2.out",
-              immediateRender: false,
-              clearProps: "transform",
-              scrollTrigger: reveal,
-            },
+            { y: 0, duration: 0.7, stagger: 0.06, ease: "power2.out", clearProps: "transform" },
+            0.12,
           );
         }
 
         if (rules.length) {
-          gsap.fromTo(
-            rules,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              duration: 0.55,
-              stagger: 0.05,
-              ease: "power2.out",
-              immediateRender: false,
-              scrollTrigger: reveal,
-            },
-          );
+          revealScaleRule(tl, rules, "x", 0.12, { duration: 0.55, stagger: 0.05 });
         }
 
         if (quotes.length) {
-          gsap.fromTo(
+          tl.fromTo(
             quotes,
             { autoAlpha: 0 },
-            {
-              autoAlpha: 1,
-              duration: 0.4,
-              stagger: 0.05,
-              ease: "power2.out",
-              immediateRender: false,
-              scrollTrigger: reveal,
-            },
+            { autoAlpha: 1, duration: 0.4, stagger: 0.05, ease: "power2.out" },
+            0.15,
           );
         }
       });
@@ -201,33 +122,20 @@ export function PatientReviewsAnimation({
           return { travel };
         };
 
-        const scroll = {
-          trigger: section,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1.2,
-          invalidateOnRefresh: true,
-        };
-
-        const up = gsap.fromTo(
-          columnA,
-          { y: 0 },
-          {
-            y: () => -setup().travel,
-            ease: "none",
-            scrollTrigger: scroll,
+        const scrubTl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.2,
+            invalidateOnRefresh: true,
           },
-        );
+        });
 
-        const down = gsap.fromTo(
-          columnB,
-          { y: 0 },
-          {
-            y: () => setup().travel * 0.65,
-            ease: "none",
-            scrollTrigger: scroll,
-          },
-        );
+        scrubTl
+          .fromTo(columnA, { y: 0 }, { y: () => -setup().travel }, 0)
+          .fromTo(columnB, { y: 0 }, { y: () => setup().travel * 0.65 }, 0);
 
         const fill = root.querySelector<HTMLElement>("[data-review-progress-fill]");
         const dot = root.querySelector<HTMLElement>("[data-review-progress-dot]");
@@ -235,46 +143,31 @@ export function PatientReviewsAnimation({
         const mark = root.querySelector<HTMLElement>("[data-reviews-mark]");
         const glow = root.querySelector<HTMLElement>("[data-reviews-glow]");
 
-        const progress = fill
-          ? gsap.fromTo(
-              fill,
-              { scaleY: 0 },
-              {
-                scaleY: 1,
-                ease: "none",
-                transformOrigin: "top center",
-                scrollTrigger: scroll,
-              },
-            )
-          : null;
+        if (fill) {
+          scrubTl.fromTo(
+            fill,
+            { scaleY: 0 },
+            { scaleY: 1, transformOrigin: "top center" },
+            0,
+          );
+        }
 
-        const indicator = dot && track
-          ? gsap.fromTo(
-              dot,
-              { y: 0 },
-              {
-                y: () => Math.max(0, track.clientHeight - 14),
-                ease: "none",
-                scrollTrigger: scroll,
-              },
-            )
-          : null;
+        if (dot && track) {
+          scrubTl.fromTo(
+            dot,
+            { y: 0 },
+            { y: () => Math.max(0, track.clientHeight - 14) },
+            0,
+          );
+        }
 
-        const quoteShift = mark
-          ? gsap.fromTo(
-              mark,
-              { y: 28 },
-              { y: -34, ease: "none", scrollTrigger: scroll },
-            )
-          : null;
+        if (mark) {
+          scrubTl.fromTo(mark, { y: 28 }, { y: -34 }, 0);
+        }
 
-        const glowShift = glow
-          ? gsap.fromTo(
-              glow,
-              { y: 14 },
-              { y: -16, ease: "none", scrollTrigger: scroll },
-            )
-          : null;
+        if (glow) {
+          scrubTl.fromTo(glow, { y: 14 }, { y: -16 }, 0);
+        }
 
         let current: HTMLElement | null = null;
         const focus = ScrollTrigger.create({
@@ -308,19 +201,9 @@ export function PatientReviewsAnimation({
         });
 
         return () => {
-          up.scrollTrigger?.kill();
-          down.scrollTrigger?.kill();
-          progress?.scrollTrigger?.kill();
-          indicator?.scrollTrigger?.kill();
-          quoteShift?.scrollTrigger?.kill();
-          glowShift?.scrollTrigger?.kill();
+          scrubTl.scrollTrigger?.kill();
+          scrubTl.kill();
           focus.kill();
-          up.kill();
-          down.kill();
-          progress?.kill();
-          indicator?.kill();
-          quoteShift?.kill();
-          glowShift?.kill();
           current?.classList.remove(styles.reviewActive);
           gsap.set([columnA, columnB], { clearProps: "transform" });
         };

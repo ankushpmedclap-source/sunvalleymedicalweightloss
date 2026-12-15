@@ -127,6 +127,8 @@
 .lineMask {
   display: block;
   overflow: hidden;
+  padding: 0.04em 0.08em 0.24em;
+  margin: -0.04em -0.08em -0.2em;
 }
 
 .line {
@@ -138,15 +140,6 @@
   color: var(--color-orange);
   font-style: italic;
   font-size: 1em;
-}
-
-.underline {
-  display: block;
-  width: min(11.5rem, 82%);
-  height: 0.85rem;
-  margin-top: 0.15rem;
-  overflow: visible;
-  color: var(--color-orange);
 }
 
 .description {

@@ -1,70 +1,43 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { qualificationCta } from "@/config/cta";
-import { FinalCtaAnimation } from "./FinalCtaAnimation";
-import { finalPortraits, type FinalPortrait } from "./finalCta.data";
+import { SectionMotion } from "@/components/motion/SectionMotion";
 import styles from "./FinalCta.module.scss";
 
 function StartButton() {
   const content = (
     <>
-      <span>Start Your Journey</span>
-      <span className={styles.arrow} aria-hidden="true">
-        <ArrowRight size={18} strokeWidth={1.75} />
-      </span>
+      Start Your Journey
+      <ArrowRight aria-hidden="true" strokeWidth={1.75} />
     </>
   );
 
   if (qualificationCta.href) {
     return (
-      <a className={styles.cta} href={qualificationCta.href} data-cta-button>
+      <a className={`${styles.cta} btn-primary`} href={qualificationCta.href} data-cta-button>
         {content}
       </a>
     );
   }
 
   return (
-    <button type="button" className={styles.cta} data-cta-status="pending" data-cta-button>
+    <button type="button" className={`${styles.cta} btn-primary`} data-cta-status="pending" data-cta-button>
       {content}
     </button>
   );
 }
 
-function Portrait({ portrait }: { portrait: FinalPortrait }) {
-  return (
-    <div className={styles.slot}>
-      <div className={styles.motion} data-cta-motion={portrait.side}>
-        <div className={styles.drift} data-cta-drift={portrait.depth}>
-          <figure className={`${styles.panel} ${styles[portrait.tone]}`}>
-            <Image
-              src={portrait.image}
-              alt={portrait.name}
-              fill
-              sizes="(max-width: 800px) 24vw, 16vw"
-              className={styles.photo}
-              style={{ objectPosition: portrait.objectPosition }}
-            />
-          </figure>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export function FinalCta() {
-  const left = finalPortraits.filter((portrait) => portrait.side === "left");
-  const right = finalPortraits.filter((portrait) => portrait.side === "right");
-
   return (
-    <FinalCtaAnimation>
+    <SectionMotion section="final-cta">
       <section id="start" className={styles.section} data-final-cta aria-labelledby="final-cta-heading">
-        <div className={styles.stage}>
-          <div className={styles.side}>
-            {left.map((portrait) => (
-              <Portrait key={portrait.id} portrait={portrait} />
-            ))}
-          </div>
+        <div className={styles.media} data-cta-media aria-hidden="true" />
+        <div
+          className={styles.veil}
+          data-cta-veil
+          aria-hidden="true"
+        />
 
+        <div className={styles.content}>
           <div className={styles.copy}>
             <p className={styles.eyebrow}>
               <span className={styles.rule} data-cta-rule aria-hidden="true" />
@@ -74,30 +47,24 @@ export function FinalCta() {
             <h2 id="final-cta-heading" className={styles.heading}>
               <span className={styles.lineMask}>
                 <span className={styles.line} data-cta-line>
-                  Your weight loss journey
+                  Your weight loss
                 </span>
               </span>
               <span className={styles.lineMask}>
                 <span className={styles.line} data-cta-line>
-                  deserves expert care,
+                  journey deserves
                 </span>
               </span>
               <span className={styles.lineMask}>
-                <span className={`${styles.line} ${styles.lineAccent}`} data-cta-line>
-                  always.
+                <span className={styles.line} data-cta-line>
+                  expert care, <span className={styles.lineAccent} data-cta-accent>always.</span>
                 </span>
               </span>
             </h2>
             <StartButton />
           </div>
-
-          <div className={styles.side}>
-            {right.map((portrait) => (
-              <Portrait key={portrait.id} portrait={portrait} />
-            ))}
-          </div>
         </div>
       </section>
-    </FinalCtaAnimation>
+    </SectionMotion>
   );
 }

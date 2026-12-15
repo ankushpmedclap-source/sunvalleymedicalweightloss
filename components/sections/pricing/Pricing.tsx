@@ -13,7 +13,7 @@ import {
   Stethoscope,
   Syringe,
 } from "lucide-react";
-import { PricingAnimation } from "./PricingAnimation";
+import { SectionMotion } from "@/components/motion/SectionMotion";
 import { PricingCard } from "./PricingCard";
 import {
   hasPublishedPlans,
@@ -152,7 +152,7 @@ export function Pricing() {
   }
 
   return (
-    <PricingAnimation>
+    <SectionMotion section="pricing">
       <section
         id={pricingSection.id}
         className={styles.section}
@@ -169,7 +169,6 @@ export function Pricing() {
               </span>
               <span className={styles.lineAccent} data-pricing-line>
                 {pricingSection.headingAccent}
-                <span className={styles.underline} data-pricing-underline aria-hidden="true" />
               </span>
             </h2>
             <p className={styles.description} data-pricing-description>
@@ -260,7 +259,7 @@ export function Pricing() {
           <p className={styles.disclaimer}>{pricingSection.disclaimer}</p>
         </div>
       </section>
-    </PricingAnimation>
+    </SectionMotion>
   );
 }
 

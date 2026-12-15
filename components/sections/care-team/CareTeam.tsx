@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Plus } from "lucide-react";
-import { CareTeamAnimation } from "./CareTeamAnimation";
+import { SectionMotion } from "@/components/motion/SectionMotion";
 import { careTeam, type CareProvider } from "./careTeam.data";
 import styles from "./CareTeam.module.scss";
 
@@ -69,7 +69,7 @@ export function CareTeam() {
   };
 
   return (
-    <CareTeamAnimation>
+    <SectionMotion section="care-team">
       <section id="care-team" className={styles.section} data-care-team aria-labelledby="care-team-heading">
         <div className={styles.intro}>
           <div>
@@ -161,6 +161,6 @@ export function CareTeam() {
           })}
         </div>
       </section>
-    </CareTeamAnimation>
+    </SectionMotion>
   );
 }

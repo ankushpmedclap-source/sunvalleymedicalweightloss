@@ -114,7 +114,7 @@ export function NutritionResults({ result, notice }: NutritionResultsProps) {
     <div className={styles.resultsPane} id="nutrition-results" data-nutrition-results ref={rootRef}>
       <div className={styles.photo} data-nutrition-photo>
         <Image
-          src="/images/homepage/Smiling Man Showcasing Weight Loss Vial.webp"
+          src="/images/homepage/calculator-right-banner.webp"
           alt=""
           fill
           sizes="(max-width: 860px) 100vw, 46vw"

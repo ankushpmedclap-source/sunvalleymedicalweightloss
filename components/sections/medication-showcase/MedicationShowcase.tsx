@@ -73,20 +73,6 @@ export function MedicationShowcase() {
               </span>
               <span className={styles.accentLine}>
                 <Words words={headingAccent} accent />
-                <svg
-                  className={styles.underline}
-                  data-med-underline
-                  viewBox="0 0 180 14"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 9 C 28 3, 52 13, 88 7 S 142 2, 177 8"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                </svg>
               </span>
             </h2>
             <p className={styles.description} data-med-intro>

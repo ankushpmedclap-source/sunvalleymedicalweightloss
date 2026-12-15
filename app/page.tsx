@@ -8,6 +8,7 @@ import { PatientReviews } from "@/components/sections/patient-reviews/PatientRev
 import { NutritionCalculator } from "@/components/sections/nutrition-calculator/NutritionCalculator";
 import { CareTeam } from "@/components/sections/care-team/CareTeam";
 import { FinalCta } from "@/components/sections/final-cta/FinalCta";
+import { Faq } from "@/components/sections/faq/Faq";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
       <NutritionCalculator />
       <CareTeam />
       <FinalCta />
+      <Faq />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { howItWorksContent } from "@/content/how-it-works";
-import { HowItWorksAnimation } from "./HowItWorksAnimation";
+import { SectionMotion } from "@/components/motion/SectionMotion";
 import styles from "./HowItWorks.module.scss";
 
 function QualifyButton() {
@@ -33,7 +33,7 @@ export function HowItWorks() {
   const { heading, description, steps } = howItWorksContent;
 
   return (
-    <HowItWorksAnimation>
+    <SectionMotion section="how-it-works">
       <section
         id="how-it-works"
         className={styles.section}
@@ -58,9 +58,7 @@ export function HowItWorks() {
           <p className={styles.description} data-hiw-copy>
             {description}
           </p>
-          <div data-hiw-copy>
-            <QualifyButton />
-          </div>
+
         </div>
 
         <div
@@ -96,11 +94,19 @@ export function HowItWorks() {
             ))}
           </ol>
         </div>
-
-        <div className={styles.progress} aria-hidden="true">
-          <span className={styles.progressBar} data-hiw-progress />
+        <div
+          data-hiw-copy
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginTop: "32px",
+            width: "100%",
+          }}
+        >
+          <QualifyButton />
         </div>
+
       </section>
-    </HowItWorksAnimation>
+    </SectionMotion>
   );
 }

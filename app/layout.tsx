@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/layout/Footer";
+import { SunriseSidebar } from "@/components/navigation/SunriseSidebar";
 import { barlowCondensed, manrope, playfair } from "./fonts";
 import "./globals.scss";
 
@@ -21,7 +23,11 @@ export default function RootLayout({
       lang="en-US"
       className={`${playfair.variable} ${manrope.variable} ${barlowCondensed.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <SunriseSidebar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -55,20 +55,6 @@ export function PatientReviews() {
                     {patientReviews.headingAccent}
                   </span>
                 </span>
-                <svg
-                  className={styles.underline}
-                  data-reviews-underline
-                  viewBox="0 0 220 16"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 10 C 36 3, 74 14, 114 7 S 170 2, 216 9"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.4"
-                    strokeLinecap="round"
-                  />
-                </svg>
               </h2>
               <p className={styles.description} data-reviews-copy>
                 {patientReviews.description}

@@ -128,7 +128,7 @@ export function NutritionCalculator() {
 
                 <NutritionForm values={values} errors={errors} onChange={update} onUnits={onUnits} />
 
-                <button type="submit" className={styles.cta} data-nutrition-cta>
+                <button type="submit" className={`${styles.cta} btn-primary`} data-nutrition-cta>
                   <Calculator aria-hidden="true" strokeWidth={1.75} />
                   Calculate My Needs
                   <ArrowRight aria-hidden="true" strokeWidth={1.75} />

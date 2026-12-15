@@ -1,16 +1,22 @@
 export type LifestyleBenefit = {
-  id: "health" | "simpler" | "support";
+  id:
+    | "health"
+    | "providers"
+    | "consultations"
+    | "treatments"
+    | "pricing"
+    | "support";
   title: string;
   description: string;
 };
 
 export const lifestyleStory = {
   id: "difference",
-  eyebrow: "THE SUN VALLEY DIFFERENCE",
-  heading: "Your life. Your pace.",
-  headingAccent: "Your journey.",
+  eyebrow: "WHY CHOOSE SUN VALLEY?",
+  heading: "Weight Loss Care That Starts With",
+  headingAccent: "Understanding You",
   description:
-    "Personalized medical care designed to fit your life, not the other way around.",
+    "Sun Valley pairs convenient telehealth with individualized medical evaluations to make weight management approachable.",
   portrait: {
     src: "/images/homepage/Confident Woman in Peach Activewear.webp",
     alt: "Woman in peach activewear standing with her hands on her hips.",
@@ -18,20 +24,39 @@ export const lifestyleStory = {
   benefits: [
     {
       id: "health",
-      title: "Your health. Your terms.",
+      title: "Care Around Your Health",
       description:
-        "Personalized treatment guided by licensed providers, from the comfort of your home.",
+        "Your medical history, goals, and needs guide options suited to you.",
     },
     {
-      id: "simpler",
-      title: "Life made simpler.",
-      description: "Self-pay care with medication delivered to your door, if prescribed.",
+      id: "providers",
+      title: "Licensed Providers",
+      description:
+        "Connect with a licensed provider to evaluate your health and appropriate options.",
+    },
+    {
+      id: "consultations",
+      title: "Online Consultations",
+      description:
+        "Discuss your weight goals via telehealth from home, with no clinic trip.",
+    },
+    {
+      id: "treatments",
+      title: "Treatment Options",
+      description:
+        "Learn about compounded semaglutide and compounded tirzepatide with your provider.",
+    },
+    {
+      id: "pricing",
+      title: "Transparent Pricing",
+      description:
+        "Understand consultation and potential treatment costs clearly before moving forward.",
     },
     {
       id: "support",
-      title: "With you at every step.",
+      title: "Ongoing Care Support",
       description:
-        "Ongoing check-ins and provider-guided treatment adjustments when clinically appropriate.",
+        "Follow-up visits let you discuss your experience, questions, and concerns.",
     },
   ] satisfies LifestyleBenefit[],
 };

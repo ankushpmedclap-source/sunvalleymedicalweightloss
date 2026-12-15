@@ -112,8 +112,8 @@
 .wordMask {
   display: inline-block;
   overflow: hidden;
-  margin-right: 0.26em;
-  padding-bottom: 0.12em;
+  margin: -0.04em 0.18em -0.18em -0.08em;
+  padding: 0.04em 0.08em 0.22em;
   vertical-align: bottom;
 }
 
@@ -126,16 +126,6 @@
   color: var(--color-orange-dark);
   font-style: italic;
   font-size: 1em;
-}
-
-.underline {
-  display: block;
-  width: min(100%, 11rem);
-  height: 0.8rem;
-  margin: -0.15rem auto 0;
-  overflow: visible;
-  color: var(--color-orange);
-  transform-origin: left center;
 }
 
 .description {
@@ -185,7 +175,6 @@
   min-height: 0;
   border-radius: 36px;
   background: transparent;
-
 }
 
 .cardBg {
@@ -250,21 +239,6 @@
 
 .cta {
   margin-top: 1.35rem;
-
-  svg {
-    width: 1.05rem;
-    height: 1.05rem;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    svg {
-      transition: transform 180ms ease;
-    }
-
-    &:hover svg {
-      transform: translateX(4px);
-    }
-  }
 }
 
 .product {

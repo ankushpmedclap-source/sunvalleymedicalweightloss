@@ -1,16 +1,23 @@
 import Image from "next/image";
-import { ArrowRight, Laptop, Package, Stethoscope } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Pill,
+  Pipette,
+  RefreshCw,
+  Star,
+  Users,
+} from "lucide-react";
 import { heroCopy, type HeroTrustIcon } from "@/content/hero";
 import { HeroAnimation } from "./HeroAnimation";
 import styles from "./Hero.module.scss";
 
-const trustIcons: Record<
-  HeroTrustIcon,
-  typeof Stethoscope
-> = {
-  stethoscope: Stethoscope,
-  laptop: Laptop,
-  package: Package,
+const trustIcons: Record<HeroTrustIcon, typeof Pill> = {
+  pill: Pill,
+  pipette: Pipette,
+  users: Users,
+  refresh: RefreshCw,
+  book: BookOpen,
 };
 
 const heroImages = {
@@ -105,6 +112,50 @@ export function Hero() {
             />
           </a>
           <div className={styles.copy}>
+            <div className={styles.socialProof} data-hero-copy-item>
+              <div className={styles.avatarStack} aria-hidden="true">
+                {heroCopy.socialProof.avatars.map((avatar, index) => (
+                  <span
+                    key={avatar.src}
+                    className={styles.avatar}
+                    style={{ zIndex: index + 1 }}
+                  >
+                    <Image
+                      src={avatar.src}
+                      alt=""
+                      fill
+                      sizes="38px"
+                      className={styles.avatarImage}
+                      style={{
+                        objectPosition: avatar.objectPosition,
+                        transformOrigin: avatar.transformOrigin,
+                        transform: `scale(${avatar.scale})`,
+                      }}
+                    />
+                  </span>
+                ))}
+              </div>
+              <div className={styles.ratingBlock}>
+                <div className={styles.ratingTop}>
+                  <span className={styles.stars} aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, starIndex) => (
+                      <Star
+                        key={starIndex}
+                        size={14}
+                        strokeWidth={1.75}
+                        fill="currentColor"
+                      />
+                    ))}
+                  </span>
+                  <span className={styles.ratingLabel}>
+                    {heroCopy.socialProof.ratingLabel}
+                  </span>
+                </div>
+                <p className={styles.trustedText}>
+                  {heroCopy.socialProof.trustedText}
+                </p>
+              </div>
+            </div>
             <h1
               id="hero-heading"
               className={styles.heading}
@@ -145,7 +196,7 @@ export function Hero() {
             <DisplayTypography variant="front" />
           </div>
 
-          <ul className={styles.trust}>
+          <ul className={styles.trust} aria-label="Program highlights">
             {heroCopy.trust.map((item) => {
               const Icon = trustIcons[item.icon];
 
@@ -153,19 +204,13 @@ export function Hero() {
                 <li
                   key={item.id}
                   className={styles.trustItem}
+                  data-tone={item.tone}
                   data-hero-trust-item
                 >
                   <span className={styles.iconBadge} aria-hidden="true">
-                    <Icon strokeWidth={1.5} />
+                    <Icon strokeWidth={1.65} />
                   </span>
-                  <p className={styles.trustText}>
-                    {item.lines.map((line, lineIndex) => (
-                      <span key={line}>
-                        {lineIndex > 0 ? <br /> : null}
-                        {line}
-                      </span>
-                    ))}
-                  </p>
+                  <span className={styles.trustText}>{item.label}</span>
                 </li>
               );
             })}

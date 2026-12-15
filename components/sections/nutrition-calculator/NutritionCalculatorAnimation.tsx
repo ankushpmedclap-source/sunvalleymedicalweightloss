@@ -4,11 +4,10 @@ import { useRef, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { ensureGsap } from "@/components/motion/reveal";
 import styles from "./NutritionCalculator.module.scss";
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, useGSAP);
-}
+ensureGsap();
 
 type AssemblyScale = "desktop" | "tablet";
 
@@ -123,7 +122,7 @@ function assemble(root: HTMLElement, section: HTMLElement, scale: AssemblyScale)
   if (lines.length) {
     timeline.fromTo(
       lines,
-      { yPercent: 110 },
+      { yPercent: 132 },
       { yPercent: 0, stagger: 0.06, duration: 0.22 },
       0.32,
     );
