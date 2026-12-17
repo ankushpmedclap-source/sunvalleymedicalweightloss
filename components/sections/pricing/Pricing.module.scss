@@ -316,6 +316,9 @@
   display: block;
   overflow: hidden;
   line-height: 1;
+  /* Room for glyph overshoot so the roll-up mask doesn't clip the digits. */
+  padding-block: 0.35rem 0.6rem;
+  margin-block: -0.35rem -0.6rem;
 }
 
 .figure {
@@ -324,9 +327,10 @@
   font-family: var(--font-heading);
   font-size: clamp(3.5rem, 4.2vw, 4rem);
   font-weight: 500;
-  font-variant-numeric: tabular-nums;
+  /* Playfair defaults to old-style figures, whose 3/9/5 descend below the baseline. */
+  font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.03em;
-  line-height: 0.95;
+  line-height: 1.05;
 }
 
 .cardFeatured .figure {

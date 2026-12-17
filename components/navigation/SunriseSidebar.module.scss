@@ -36,6 +36,16 @@
   }
 }
 
+/* Trigger rendered inside SiteHeader rather than floating over the page */
+.triggerInline {
+  position: relative;
+  top: auto;
+  right: auto;
+  z-index: auto;
+  flex: none;
+  box-shadow: none;
+}
+
 .triggerHidden {
   opacity: 0;
   pointer-events: none;

@@ -22,133 +22,34 @@ export function HeroAnimation({ children }: { children: ReactNode }) {
         {
           reduce: "(prefers-reduced-motion: reduce)",
           desktop: "(min-width: 900px)",
-          mobile: "(max-width: 899px)",
         },
         (context) => {
-          const reduce = Boolean(context.conditions?.reduce);
+          if (context.conditions?.reduce) return;
           const desktop = Boolean(context.conditions?.desktop);
-          if (reduce) return;
-
-          const lineShift = desktop ? 112 : 42;
-          const rise = desktop ? 28 : 12;
+          const rise = desktop ? 22 : 12;
 
           const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
           tl.fromTo(
-            "[data-hero-logo]",
-            { autoAlpha: 0, y: 10 },
-            { autoAlpha: 1, y: 0, duration: 0.7 },
-            0.05,
+            "[data-hero-copy-item]",
+            { autoAlpha: 0, y: rise },
+            { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.09 },
+            0.1,
           );
 
           tl.fromTo(
-            "[data-hero-bg]",
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 1.15 },
-            0,
-          );
-
-          tl.fromTo(
-            "[data-hero-line='rear']",
-            { yPercent: lineShift },
-            {
-              yPercent: 0,
-              duration: desktop ? 1.05 : 0.7,
-              stagger: 0.12,
-              ease: "power4.out",
-            },
-            0.15,
-          );
-
-          tl.fromTo(
-            "[data-hero-portrait]",
-            { y: desktop ? 72 : 28, scale: 0.975, autoAlpha: 0 },
-            {
-              y: 0,
-              scale: 1,
-              autoAlpha: 1,
-              duration: desktop ? 1.2 : 0.75,
-              ease: "power3.out",
-              transformOrigin: "50% 100%",
-            },
+            "[data-hero-highlight]",
+            { autoAlpha: 0, x: desktop ? 16 : 0, y: desktop ? 0 : 10 },
+            { autoAlpha: 1, x: 0, y: 0, duration: 0.7, stagger: 0.1 },
             0.35,
           );
 
           tl.fromTo(
-            "[data-hero-line='front']",
-            { yPercent: lineShift },
-            {
-              yPercent: 0,
-              duration: desktop ? 1.05 : 0.7,
-              stagger: 0.12,
-              ease: "power4.out",
-            },
-            0.5,
+            "[data-hero-tile]",
+            { autoAlpha: 0, y: desktop ? 40 : 18 },
+            { autoAlpha: 1, y: 0, duration: 0.95, stagger: 0.12 },
+            0.45,
           );
-
-          tl.fromTo(
-            "[data-hero-copy-item]",
-            { y: rise, autoAlpha: 0 },
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: desktop ? 0.85 : 0.55,
-              stagger: 0.1,
-            },
-            0.6,
-          );
-
-          tl.fromTo(
-            "[data-hero-cta]",
-            { y: desktop ? 22 : 10, autoAlpha: 0 },
-            { y: 0, autoAlpha: 1, duration: 0.7 },
-            0.8,
-          );
-
-          tl.fromTo(
-            "[data-hero-trust-item]",
-            { y: desktop ? 22 : 10, autoAlpha: 0 },
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.7,
-              stagger: 0.12,
-            },
-            0.9,
-          );
-
-          tl.fromTo(
-            "[data-hero-leaf]",
-            { y: desktop ? 18 : 8, autoAlpha: 0 },
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 1.1,
-              stagger: 0.08,
-            },
-            1.2,
-          );
-
-          if (!desktop) return;
-
-          const parallax = (target: string, y: number) => {
-            gsap.to(target, {
-              y,
-              ease: "none",
-              scrollTrigger: {
-                trigger: "[data-hero]",
-                start: "top top",
-                end: "bottom top",
-                scrub: 0.65,
-              },
-            });
-          };
-
-          parallax("[data-hero-parallax='background']", 64);
-          parallax("[data-hero-parallax='rear']", -28);
-          parallax("[data-hero-parallax='portrait']", -14);
-          parallax("[data-hero-parallax='front']", -58);
-          parallax("[data-hero-parallax='leaf']", 26);
         },
       );
 

@@ -1,0 +1,56 @@
+@use "../../styles/mixins" as *;
+
+.header {
+  position: fixed;
+  top: clamp(0.75rem, 1.6vh, 1.1rem);
+  right: 0;
+  left: 0;
+  z-index: 80;
+  padding-inline: clamp(0.75rem, 3vw, 2.5rem);
+  pointer-events: none;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding: 0.45rem 0.5rem 0.45rem 1.4rem;
+  border: 1px solid color-mix(in srgb, #fff 55%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, #fff 28%, transparent);
+  box-shadow: 0 10px 30px -18px color-mix(in srgb, var(--color-forest) 40%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  pointer-events: auto;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  [data-scrolled="true"] & {
+    border-color: color-mix(in srgb, var(--color-olive) 14%, transparent);
+    background: color-mix(in srgb, var(--color-ivory) 86%, transparent);
+    box-shadow: 0 14px 36px -20px color-mix(in srgb, var(--color-forest) 55%, transparent);
+  }
+}
+
+.logoLink {
+  display: block;
+  border-radius: 0.35rem;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.logo {
+  display: block;
+  width: clamp(6.5rem, 8.5vw, 7.75rem);
+  height: auto;
+}

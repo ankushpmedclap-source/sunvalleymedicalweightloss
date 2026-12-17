@@ -1,30 +1,21 @@
 import Image from "next/image";
 import {
   ArrowRight,
-  BookOpen,
-  Pill,
-  Pipette,
-  RefreshCw,
+  ClipboardCheck,
+  HeartHandshake,
   Star,
-  Users,
+  Stethoscope,
 } from "lucide-react";
-import { heroCopy, type HeroTrustIcon } from "@/content/hero";
+import { heroCopy, type HeroHighlightIcon } from "@/content/hero";
 import { HeroAnimation } from "./HeroAnimation";
+import { HeroCareTeamTile } from "./HeroCareTeamTile";
 import styles from "./Hero.module.scss";
 
-const trustIcons: Record<HeroTrustIcon, typeof Pill> = {
-  pill: Pill,
-  pipette: Pipette,
-  users: Users,
-  refresh: RefreshCw,
-  book: BookOpen,
+const highlightIcons: Record<HeroHighlightIcon, typeof Star> = {
+  stethoscope: Stethoscope,
+  clipboard: ClipboardCheck,
+  heart: HeartHandshake,
 };
-
-const heroImages = {
-  background: "/images/homepage/hero-background.webp",
-  portrait: "/images/homepage/hero-woman-orange.webp",
-  leaves: "/images/homepage/hero-leaves.webp",
-} as const;
 
 function QualifyButton() {
   const { label, href } = heroCopy.cta;
@@ -51,29 +42,44 @@ function QualifyButton() {
   );
 }
 
-function DisplayTypography({ variant }: { variant: "rear" | "front" }) {
-  const rear = variant === "rear";
+function SocialProof() {
+  const { avatars, ratingLabel, trustedText } = heroCopy.socialProof;
 
   return (
-    <div
-      className={rear ? styles.typeRear : styles.typeFront}
-      data-hero-parallax={variant}
-      aria-hidden="true"
-    >
-      {heroCopy.displayLines.map((line, index) => {
-        const visible = rear ? index < 2 : index >= 2;
-
-        return (
-          <div className={styles.lineMask} key={`${variant}-${index}`}>
-            <span
-              className={visible ? styles.line : styles.lineSpacer}
-              data-hero-line={visible ? variant : undefined}
-            >
-              {line}
-            </span>
-          </div>
-        );
-      })}
+    <div className={styles.socialProof} data-hero-copy-item>
+      <div className={styles.avatarStack} aria-hidden="true">
+        {avatars.map((avatar, index) => (
+          <span
+            key={avatar.src}
+            className={styles.avatar}
+            style={{ zIndex: index + 1 }}
+          >
+            <Image
+              src={avatar.src}
+              alt=""
+              fill
+              sizes="36px"
+              className={styles.avatarImage}
+              style={{
+                objectPosition: avatar.objectPosition,
+                transformOrigin: avatar.transformOrigin,
+                transform: `scale(${avatar.scale})`,
+              }}
+            />
+          </span>
+        ))}
+      </div>
+      <p className={styles.ratingText}>
+        <span className={styles.stars} aria-hidden="true">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star key={i} size={13} strokeWidth={1.5} fill="currentColor" />
+          ))}
+        </span>
+        <span className={styles.srOnly}>Rated </span>
+        <strong>{ratingLabel}</strong>
+        <span className={styles.ratingDivider} aria-hidden="true" />
+        {trustedText}
+      </p>
     </div>
   );
 }
@@ -81,173 +87,81 @@ function DisplayTypography({ variant }: { variant: "rear" | "front" }) {
 export function Hero() {
   return (
     <HeroAnimation>
-      <section
-        className={styles.hero}
-        data-hero
-        aria-labelledby="hero-heading"
-      >
-        <div className={styles.bgParallax} data-hero-parallax="background">
-          <div className={styles.bg} data-hero-bg>
-            <Image
-              src={heroImages.background}
-              alt=""
-              fill
-              preload
-              sizes="100vw"
-              className={styles.bgImage}
-            />
-          </div>
-        </div>
-
-        <div className={styles.layout}>
-          <a className={styles.logoLink} href="/" data-hero-logo>
-            <Image
-              src="/images/main-logo.png"
-              alt="Sun Valley Medical Weight Loss"
-              width={1774}
-              height={887}
-              preload
-              sizes="(max-width: 899px) 42vw, 220px"
-              className={styles.logo}
-            />
-          </a>
-          <div className={styles.copy}>
-            <div className={styles.socialProof} data-hero-copy-item>
-              <div className={styles.avatarStack} aria-hidden="true">
-                {heroCopy.socialProof.avatars.map((avatar, index) => (
-                  <span
-                    key={avatar.src}
-                    className={styles.avatar}
-                    style={{ zIndex: index + 1 }}
-                  >
-                    <Image
-                      src={avatar.src}
-                      alt=""
-                      fill
-                      sizes="38px"
-                      className={styles.avatarImage}
-                      style={{
-                        objectPosition: avatar.objectPosition,
-                        transformOrigin: avatar.transformOrigin,
-                        transform: `scale(${avatar.scale})`,
-                      }}
-                    />
+      <section className={styles.hero} data-hero aria-labelledby="hero-heading">
+        <div className={styles.inner}>
+          <div className={styles.top}>
+            <div className={styles.copy}>
+              <h1 id="hero-heading" className={styles.heading} data-hero-copy-item>
+                {heroCopy.headingLines.map((line, index) => (
+                  <span key={line} className={index === 1 ? styles.headingAccent : undefined}>
+                    {line}
                   </span>
                 ))}
+              </h1>
+              <p className={styles.description} data-hero-copy-item>
+                {heroCopy.description}
+              </p>
+              <div className={styles.actions} data-hero-copy-item>
+                <QualifyButton />
+                <a className={styles.secondaryCta} href={heroCopy.secondaryCta.href}>
+                  {heroCopy.secondaryCta.label}
+                </a>
               </div>
-              <div className={styles.ratingBlock}>
-                <div className={styles.ratingTop}>
-                  <span className={styles.stars} aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, starIndex) => (
-                      <Star
-                        key={starIndex}
-                        size={14}
-                        strokeWidth={1.75}
-                        fill="currentColor"
-                      />
-                    ))}
-                  </span>
-                  <span className={styles.ratingLabel}>
-                    {heroCopy.socialProof.ratingLabel}
-                  </span>
-                </div>
-                <p className={styles.trustedText}>
-                  {heroCopy.socialProof.trustedText}
-                </p>
-              </div>
+              <SocialProof />
             </div>
-            <h1
-              id="hero-heading"
-              className={styles.heading}
-              data-hero-copy-item
-            >
-              {heroCopy.headingLines.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </h1>
-            <p className={styles.description} data-hero-copy-item>
-              {heroCopy.description}
-            </p>
-            <div data-hero-cta>
-              <QualifyButton />
-            </div>
+
+            <ul className={styles.highlights} aria-label="Program highlights">
+              {heroCopy.highlights.map((item) => {
+                const Icon = highlightIcons[item.icon];
+
+                return (
+                  <li key={item.id} className={styles.highlight} data-hero-highlight>
+                    <span className={styles.highlightIcon} aria-hidden="true">
+                      <Icon strokeWidth={1.6} />
+                    </span>
+                    <span className={styles.highlightText}>
+                      <strong>{item.lead}</strong> {item.rest}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          <div className={styles.stage}>
-            <p className={styles.srOnly}>{heroCopy.displayLines.join(" ")}</p>
-            <DisplayTypography variant="rear" />
-            <div
-              className={styles.portraitParallax}
-              data-hero-parallax="portrait"
-            >
-              <div className={styles.portrait} data-hero-portrait>
-                <Image
-                  src={heroImages.portrait}
-                  alt=""
-                  width={1024}
-                  height={1536}
-                  preload
-                  sizes="(max-width: 899px) 78vw, (max-width: 1199px) 46vw, 34vw"
-                  className={styles.portraitImage}
-                  style={{ width: "auto", height: "100%" }}
-                />
-              </div>
-            </div>
-            <DisplayTypography variant="front" />
-          </div>
-
-          <ul className={styles.trust} aria-label="Program highlights">
-            {heroCopy.trust.map((item) => {
-              const Icon = trustIcons[item.icon];
-
-              return (
-                <li
-                  key={item.id}
-                  className={styles.trustItem}
-                  data-tone={item.tone}
-                  data-hero-trust-item
-                >
-                  <span className={styles.iconBadge} aria-hidden="true">
-                    <Icon strokeWidth={1.65} />
-                  </span>
-                  <span className={styles.trustText}>{item.label}</span>
-                </li>
-              );
-            })}
+          <ul className={styles.tiles} aria-label="What you get with Sun Valley">
+            {heroCopy.tiles.map((tile) => (
+              <li
+                key={tile.id}
+                className={styles.tile}
+                data-tone={tile.tone}
+                data-hero-tile
+              >
+                {tile.id === "care-team" ? (
+                  <HeroCareTeamTile tag={tile.tag} />
+                ) : (
+                  <>
+                    <div className={styles.tileMedia}>
+                      {tile.images.map((image) => (
+                        <Image
+                          key={image.src}
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.width}
+                          height={image.height}
+                          sizes="(max-width: 899px) 30vw, 12vw"
+                          className={styles.tileImage}
+                        />
+                      ))}
+                    </div>
+                    <div className={styles.tileBody}>
+                      <span className={styles.tileTag}>{tile.tag}</span>
+                      <p className={styles.tileTitle}>{tile.title}</p>
+                    </div>
+                  </>
+                )}
+              </li>
+            ))}
           </ul>
-
-          <div
-            className={`${styles.leaf} ${styles.leafTop}`}
-            data-hero-parallax="leaf"
-            aria-hidden="true"
-          >
-            <div className={styles.leafMotion} data-hero-leaf>
-              <Image
-                src={heroImages.leaves}
-                alt=""
-                width={326}
-                height={293}
-                sizes="32vw"
-                className={styles.leafImage}
-              />
-            </div>
-          </div>
-          <div
-            className={`${styles.leaf} ${styles.leafBottom}`}
-            data-hero-parallax="leaf"
-            aria-hidden="true"
-          >
-            <div className={styles.leafMotion} data-hero-leaf>
-              <Image
-                src={heroImages.leaves}
-                alt=""
-                width={326}
-                height={293}
-                sizes="48vw"
-                className={styles.leafImage}
-              />
-            </div>
-          </div>
         </div>
       </section>
     </HeroAnimation>

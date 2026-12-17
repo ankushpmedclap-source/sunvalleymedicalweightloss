@@ -76,7 +76,14 @@ const emptySubscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-export function SunriseSidebar() {
+/**
+ * `placement="inline"` renders the menu trigger in normal flow (e.g. inside
+ * SiteHeader) instead of as a fixed floating button. The panel itself is
+ * always portaled to <body>.
+ */
+export function SunriseSidebar({
+  placement = "floating",
+}: { placement?: "floating" | "inline" } = {}) {
   const portalMounted = useSyncExternalStore(
     emptySubscribe,
     getClientSnapshot,
@@ -455,7 +462,13 @@ export function SunriseSidebar() {
       <button
         ref={triggerRef}
         type="button"
-        className={`${styles.trigger} ${isOpen ? styles.triggerHidden : ""}`}
+        className={[
+          styles.trigger,
+          placement === "inline" ? styles.triggerInline : "",
+          isOpen ? styles.triggerHidden : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
         aria-label="Open navigation menu"
         aria-expanded={isOpen}
         aria-controls="sunrise-navigation-sidebar"
